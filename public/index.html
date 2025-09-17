@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean Proxy</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f8f9fa;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🐜 Ant Proxy</h1>
+  <form onsubmit="go(event)">
+    <input type="text" id="urlInput" placeholder="Enter a URL or search term..." />
+  </form>
+
+  <script>
+    function go(e) {
+      e.preventDefault();
+      const input = document.getElementById("urlInput").value.trim();
+
+      let finalUrl = '';
+      if (input.startsWith("http://") || input.startsWith("https://")) {
+        finalUrl = input;
+      } else if (input.includes(".")) {
+        finalUrl = "https://" + input;
+      } else {
+        finalUrl = "https://www.google.com/search?q=" + encodeURIComponent(input);
+      }
+
+      window.location.href = `/api/proxy?url=${encodeURIComponent(finalUrl)}`;
+    }
+  </script>
+</body>
+</html>
